@@ -1,75 +1,128 @@
-# 🔐 EncyPass — Zero-Knowledge Password Manager PWA (AES-GCM 256-bit)
+# 🇻🇳 Tiếng Việt
+## EncyPass – Trình quản lý mật khẩu
 
-**EncyPass** is an open-source (**MIT License**), lightweight, offline-first **Zero-Knowledge Password Manager Progressive Web App (PWA)** built with native **Web Crypto API (AES-GCM 256-bit & PBKDF2)** and **Firebase**.  
-**EncyPass** là trình quản lý mật khẩu mã nguồn mở (giấy phép **MIT**) hoạt động ngoại tuyến (**Offline-First PWA**), ứng dụng kiến trúc bảo mật **Zero-Knowledge** với mã hóa đầu cuối **AES-GCM 256-bit** và **PBKDF2** ngay trên trình duyệt.
+**EncyPass** là ứng dụng web hiện đại (**PWA**) mã nguồn mở theo giấy phép **MIT**, giúp bạn lưu trữ và quản lý mật khẩu an toàn với quyền riêng tư tối đa. Được xây dựng dựa trên kiến trúc **Zero-Knowledge** (không lưu vết dữ liệu), toàn bộ thông tin nhạy cảm của bạn sẽ được mã hóa trực tiếp ngay trên trình duyệt bằng **Web Crypto API** trước khi đồng bộ lên đám mây — đảm bảo không một ai (kể cả nhà phát triển hay quản trị viên máy chủ) có thể đọc được dữ liệu.
 
-[![Live App](https://img.shields.io/badge/Live_App-encypass.web.app-2563eb?style=for-the-badge&logo=firebase&logoColor=white)](https://encypass.web.app/)
-[![Download Latest Release](https://img.shields.io/badge/Download-Latest_Release-16a34a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/encypass/encypass.github.io/releases/latest)
-[![Deployment Guide](https://img.shields.io/badge/Docs-Self--Hosting_Guide-0284c7?style=for-the-badge&logo=readthedocs&logoColor=white)](https://encypass.web.app/deployment-guide)
-[![License: MIT](https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
-
-> **Lưu ý / Notice:** Repository này chỉ lưu trữ tài liệu giới thiệu, giấy phép mã nguồn mở và phân phối gói cài đặt chính thức tại trang **[GitHub Releases](https://github.com/encypass/encypass.github.io/releases/latest)**. Ứng dụng web chính thức duy nhất được vận hành tại **[EncyPass Official Web App (encypass.web.app)](https://encypass.web.app/)**.
+🌐 **Trải nghiệm bản chính thức:** [https://encypass.web.app/](https://encypass.web.app/)  
+📦 **Tải gói phát hành mới nhất:** [GitHub Releases](https://github.com/encypass/encypass.github.io/releases/latest)  
+📖 **Hướng dẫn tự triển khai (Self-Hosted):** [https://encypass.web.app/deployment-guide](https://encypass.web.app/deployment-guide)
 
 ---
 
-## 🌐 Ứng dụng chính thức & Tài liệu kỹ thuật (Official Links & Docs)
+## ✨ Tính năng nổi bật
 
-| Chuyên mục / Section | Đường dẫn tối ưu / Direct Resource Link | Mô tả nội dung / Description |
-| :--- | :--- | :--- |
-| 🚀 **Ứng dụng chính thức** | **[EncyPass Web App — Trình quản lý mật khẩu PWA](https://encypass.web.app/)** | Truy cập trực tiếp trình quản lý mật khẩu mã hóa đầu cuối trên trình duyệt. |
-| 📦 **Tải gói mã nguồn** | **[EncyPass Releases — Tải bản phát hành mới nhất](https://github.com/encypass/encypass.github.io/releases/latest)** | Tải tệp `.zip` mã nguồn mở (MIT) mới nhất để tự lưu trữ (Self-Hosted). |
-| 🛠️ **Hướng dẫn cài đặt** | **[EncyPass Deployment Guide — Tự triển khai lên Firebase](https://encypass.web.app/deployment-guide)** | Tài liệu từng bước cấu hình Firebase Hosting, Firestore, Storage và Security Rules. |
-| ℹ️ **Kiến trúc bảo mật** | **[EncyPass Security Architecture — Cơ chế Zero-Knowledge](https://encypass.web.app/about)** | Chi tiết cơ chế dẫn xuất khóa PBKDF2, DEK và bảo vệ bộ nhớ RAM. |
-| ❓ **Hỏi đáp (FAQ)** | **[EncyPass FAQ — Câu hỏi thường gặp về bảo mật & sao lưu](https://encypass.web.app/faq)** | Giải đáp về khôi phục mật khẩu chính, đồng bộ đám mây và chế độ ngoại tuyến. |
-| 📋 **Nhật ký cập nhật** | **[EncyPass Changelog — Lịch sử nâng cấp tính năng](https://encypass.web.app/changelog)** | Theo dõi các cải tiến bảo mật và tính năng mới qua từng đợt phát hành. |
-| 🔒 **Chính sách & Điều khoản** | **[EncyPass Policy — Chính sách bảo mật & Điều khoản sử dụng](https://encypass.web.app/policy)** | Cam kết quyền riêng tư Zero-Knowledge, trách nhiệm lưu giữ khóa và điều khoản dịch vụ. |
+- 🔐 **Bảo mật Zero-Knowledge đa lớp:** Mã hóa đầu cuối bằng chuẩn **AES-GCM 256-bit**, tạo khóa bảo mật từ Mật khẩu chính thông qua thuật toán **PBKDF2** (800.000 vòng lặp) kết hợp cùng **Khóa mã hóa dữ liệu (DEK)**; tự động xóa khóa khỏi bộ nhớ (RAM) sau 3 phút không thao tác.
+- 🌍 **Hỗ trợ đa ngôn ngữ:** Tích hợp sẵn nhiều gói ngôn ngữ (Tiếng Việt, English, 日本語, ไทย, 한국어, Français, Dansk, 中文, ភាសាខ្មែរ, ລາວ, हिन्दी, Русский...), ghi nhớ ngôn ngữ đã chọn ngay cả khi đăng xuất và hỗ trợ chuyển đổi hoàn toàn ngoại tuyến.
+- 📶 **Hoạt động ngoại tuyến (Offline-First):** Lưu trữ tạm thời (cache) tài nguyên bằng Service Worker và dữ liệu đã mã hóa qua IndexedDB (kết hợp Persistent Storage API). Bạn có thể xem, thêm hoặc sửa mật khẩu ngay cả khi mất mạng; dữ liệu sẽ tự động đồng bộ khi có kết nối lại.
+- ☁️ **Đồng bộ & Sao lưu đám mây:** Đồng bộ hóa thời gian thực qua Cloud Firestore và quản lý các bản sao lưu mã hóa trên Firebase Cloud Storage (hỗ trợ xem, tải về và khôi phục chéo giữa các thiết bị).
+- 📱 **Trải nghiệm liền mạch đa nền tảng:** Cài đặt trực tiếp lên màn hình chính trên iOS, Android và máy tính để sử dụng mượt mà như một ứng dụng gốc (native app).
+- 🛠 **Bộ công cụ tích hợp:** Trình tạo mật khẩu ngẫu nhiên có độ bảo mật cao, cảnh báo mật khẩu lâu chưa thay đổi, cùng tính năng xuất/nhập tệp sao lưu cục bộ (`EncyPass_*.json`) có kiểm tra tính hợp lệ của dữ liệu.
+- 🛡 **Chống dò mật khẩu (Anti Brute-Force):** Tự động khóa kho lưu trữ và đồng bộ thời gian chờ đếm ngược từ máy chủ thông qua Firestore Security Rules nếu phát hiện nhập sai Mật khẩu chính nhiều lần.
 
 ---
 
-## 🛡️ Kiến trúc bảo mật Zero-Knowledge & Tính năng cốt lõi
+## 🛠 Công nghệ sử dụng
 
-### 🇻🇳 Tiếng Việt
-* **Mã hóa đầu cuối phía khách hàng (Client-Side Encryption):** Toàn bộ dữ liệu được mã hóa cục bộ bằng **Web Crypto API** chuẩn trình duyệt với thuật toán **AES-GCM 256-bit** trước khi lưu vào IndexedDB hoặc đồng bộ lên Cloud Firestore.
-* **Dẫn xuất khóa PBKDF2 & Bảo vệ RAM:** Mật khẩu chính (Master Password) không bao giờ rời khỏi thiết bị. Khóa giải mã dữ liệu (DEK) chỉ tồn tại tạm thời trong bộ nhớ RAM và tự động xóa sạch sau 3 phút không thao tác hoặc khi khóa ứng dụng.
-* **Hoạt động ngoại tuyến (Offline-First PWA):** Cài đặt trực tiếp lên điện thoại (Android/iOS) và máy tính như ứng dụng độc lập; tra cứu và chuyển đổi ngôn ngữ mượt mà ngay cả khi mất kết nối Internet nhờ Service Worker và Persistent Storage API.
-* **Chống dò mật khẩu (Anti Brute-Force):** Tự động khóa kho dữ liệu và đồng bộ đếm ngược thời gian chờ phía máy chủ qua Firestore Security Rules khi phát hiện nhập sai Mật khẩu chính nhiều lần.
-* **Sao lưu & Khôi phục độc lập:** Hỗ trợ xuất/nhập tệp sao lưu đã mã hóa (`EncyPass_*.json`) kèm đồng bộ đám mây trên Firebase Cloud Storage.
-* **Hỗ trợ đa ngôn ngữ:** Giao diện chuyển đổi linh hoạt giữa Tiếng Việt, Tiếng Anh và nhiều gói ngôn ngữ quốc tế khác (hỗ trợ lưu tùy chọn xuyên suốt phiên đăng xuất và chia sẻ qua tham số URL).
-
-### 🇺🇸 English Overview
-* **Client-Side End-to-End Encryption:** Vault records are encrypted locally inside your browser using native **Web Crypto API (AES-GCM 256-bit)** before local persistence or cloud synchronization.
-* **PBKDF2 Key Derivation & RAM-Only Lifecycle:** Your Master Password never leaves your device. Data Encryption Keys (DEK) remain strictly in volatile RAM during active sessions and are wiped automatically after 3 minutes of inactivity or upon lock.
-* **Installable Offline-First PWA:** Works seamlessly offline across mobile and desktop devices using Service Workers, IndexedDB, and the Persistent Storage API.
-* **Server-Enforced Anti Brute-Force:** Automatically locks the vault and enforces countdown lockouts via Firestore Security Rules after repeated failed Master Password attempts.
-* **Cloud Sync & Encrypted JSON Backups:** Optional multi-device synchronization via Firebase alongside portable encrypted JSON backup exports (`EncyPass_*.json`).
-* **Multi-Language Localization:** Instant switching across Vietnamese, English, and additional international language packs—fully cached for offline use.
+- **Giao diện (Frontend):** HTML5, Vanilla JavaScript (ES6+ Modules), Tailwind CSS (cục bộ), Lucide Icons (cục bộ), chính sách bảo mật nội dung Content-Security-Policy (CSP) nghiêm ngặt.
+- **Hệ thống (Backend & Cơ sở dữ liệu):** Firebase Authentication (Đăng nhập bằng Google), Cloud Firestore, Firebase Cloud Storage, Firebase Hosting.
+- **Nền tảng (PWA):** Service Worker (`sw.js`), Web App Manifest (`manifest.webmanifest`).
+- **Mật mã học:** Web Crypto API (`PBKDF2-SHA256`, `AES-GCM 256-bit`).
 
 ---
 
-## 🚀 Tự triển khai mã nguồn (Self-Hosting Quick Start)
+## 🚀 Tự triển khai trên máy chủ riêng (Self-Hosted)
 
-1. Truy cập trang **[EncyPass GitHub Releases](https://github.com/encypass/encypass.github.io/releases/latest)** và tải tệp mã nguồn đóng gói (`.zip`) ở bản phát hành mới nhất.
-2. Làm theo hướng dẫn cấu hình dự án Firebase (Authentication, Firestore, Storage, Security Rules) và triển khai lên hosting riêng tại **[EncyPass Self-Hosting Deployment Guide](https://encypass.web.app/deployment-guide)**.
+Bạn hoàn toàn có thể tự lưu trữ và vận hành EncyPass trên tài khoản Firebase cá nhân của mình:
 
----
-
-## ❓ Câu hỏi thường gặp (FAQ)
-
-**EncyPass có lưu mật khẩu chính (Master Password) trên máy chủ không?**  
-Không. Theo kiến trúc **Zero-Knowledge**, mật khẩu chính chỉ dùng để dẫn xuất khóa cục bộ trên trình duyệt của bạn. Máy chủ chỉ lưu trữ các chuỗi dữ liệu đã được mã hóa. Xem thêm tại **[EncyPass FAQ](https://encypass.web.app/faq)**.
-
-**Tôi có thể dùng EncyPass khi mất mạng Internet không?**  
-Có. EncyPass được xây dựng theo chuẩn **Offline-First PWA**, lưu đệm toàn bộ giao diện, gói ngôn ngữ và kho dữ liệu mã hóa ngay trên thiết bị để sử dụng mọi lúc mọi nơi.
-
-**Làm sao để cập nhật phiên bản mới khi tự triển khai (Self-Hosted)?**  
-Bạn chỉ cần tải gói `.zip` mới nhất tại **[GitHub Releases](https://github.com/encypass/encypass.github.io/releases/latest)** và làm theo quy trình đồng bộ phiên bản trong **[Deployment Guide](https://encypass.web.app/deployment-guide)**.
+1. Tải gói mã nguồn mới nhất tại **[GitHub Releases](https://github.com/encypass/encypass.github.io/releases/latest)**.
+2. Làm theo hướng dẫn cấu hình chi tiết từng bước (Firebase Console, API Keys, OAuth 2.0, Firestore & Storage Security Rules, Firebase Hosting) tại **[Hướng dẫn triển khai EncyPass](https://encypass.web.app/deployment-guide)**.
 
 ---
 
-## 📄 Giấy phép / License
+## ⚠️ Lưu ý bảo mật quan trọng
 
-Dự án được phát hành theo giấy phép mã nguồn mở **[MIT License](LICENSE)** — tự do sử dụng, sao chép, chỉnh sửa và tự triển khai theo các điều khoản của giấy phép MIT.
+- Hệ thống **TUYỆT ĐỐI KHÔNG** lưu trữ hay gửi *Mật khẩu chính (Master Password)* lên máy chủ.
+- Nếu quên Mật khẩu chính, bạn sẽ **mất quyền truy cập vĩnh viễn** vào toàn bộ kho dữ liệu đã mã hóa. Hãy ghi nhớ thật kỹ hoặc lưu giữ mật khẩu này ở một nơi an toàn ngoại tuyến trước khi sử dụng.
 
-## 👤 Tác giả / Author
+---
 
-* **Hoàng Đợi** — Phát triển và vận hành tại **[encypass.web.app](https://encypass.web.app/)** ([Hồ sơ tác giả](https://encypass.web.app/author))
+## 📚 Tài liệu & Liên kết
+
+- ℹ️ **Giới thiệu kiến trúc bảo mật:** [https://encypass.web.app/about](https://encypass.web.app/about)
+- 📋 **Lịch sử cập nhật (Changelog):** [https://encypass.web.app/changelog](https://encypass.web.app/changelog)
+- ❓ **Câu hỏi thường gặp (FAQ):** [https://encypass.web.app/faq](https://encypass.web.app/faq)
+- 🔒 **Chính sách bảo mật & Điều khoản:** [https://encypass.web.app/policy](https://encypass.web.app/policy)
+- 👨‍💻 **Tác giả:** [Hoàng Đợi](https://encypass.web.app/author)
+
+---
+
+## 📄 Giấy phép (License)
+
+Dự án được phát hành theo giấy phép mã nguồn mở **[MIT License](LICENSE)**. Bạn được tự do sử dụng, sao chép, chỉnh sửa và tự triển khai theo các điều khoản của giấy phép này.
+
+---
+
+# 🇺🇸 English Overview
+
+## EncyPass – Password Manager
+
+**EncyPass** is an open-source (**MIT License**) modern web application (**PWA**) that helps you store and manage your passwords securely with maximum privacy. Built on a **Zero-Knowledge** architecture, all your sensitive data is encrypted directly in your browser using the **Web Crypto API** before syncing to the cloud — ensuring that no one (not even the developer or server administrators) can read your information.
+
+🌐 **Live App:** [https://encypass.web.app/](https://encypass.web.app/)  
+📦 **Latest Release:** [GitHub Releases](https://github.com/encypass/encypass.github.io/releases/latest)  
+📖 **Self-Hosting Guide:** [https://encypass.web.app/deployment-guide?lang=en](https://encypass.web.app/deployment-guide?lang=en)
+
+---
+
+## ✨ Key Features
+
+- 🔐 **Multi-Layer Zero-Knowledge Security:** End-to-end encryption using **AES-GCM 256-bit**, deriving encryption keys from your Master Password via **PBKDF2** (800,000 iterations) combined with a **Data Encryption Key (DEK)**; automatically wipes keys from memory (RAM) after 3 minutes of inactivity.
+- 🌍 **Multi-Language Support:** Built-in language packs (Tiếng Việt, English, 日本語, ไทย, 한국어, Français, Dansk, 中文, ភាសាខ្មែរ, ລາວ, हिन्दी, Русский...), preserving your selected language even after logging out with 100% offline switching.
+- 📶 **Offline-First Architecture:** Caches static assets via Service Worker and encrypted vault data via IndexedDB (paired with the Persistent Storage API). View, add, or edit passwords even without an internet connection, with automatic sync once you are back online.
+- ☁️ **Cloud Sync & Backup:** Real-time synchronization via Cloud Firestore and encrypted backup management on Firebase Cloud Storage (view, download, and restore across devices).
+- 📱 **Seamless Cross-Platform Experience:** Install directly onto the home screen on iOS, Android, and desktop for a smooth, native-like app experience.
+- 🛠 **Built-in Toolkit:** High-strength random password generator, outdated password alerts, and local backup export/import (`EncyPass_*.json`) with schema validation.
+- 🛡 **Anti Brute-Force Protection:** Automatically locks the vault and enforces server-synced cooldown timers via Firestore Security Rules after multiple failed Master Password attempts.
+
+---
+
+## 🛠 Tech Stack
+
+- **Frontend:** HTML5, Vanilla JavaScript (ES6+ Modules), Tailwind CSS (local), Lucide Icons (local), strict Content-Security-Policy (CSP)
+- **Backend & Database:** Firebase Authentication (Google Sign-In), Cloud Firestore, Firebase Cloud Storage, Firebase Hosting
+- **PWA Platform:** Service Worker (`sw.js`), Web App Manifest (`manifest.webmanifest`)
+- **Cryptography:** Web Crypto API (`PBKDF2-SHA256`, `AES-GCM 256-bit`)
+
+---
+
+## 🚀 Self-Hosting on Your Own Server
+
+You can completely self-host and run EncyPass on your own personal Firebase account:
+
+1. Download the latest source package from **[GitHub Releases](https://github.com/encypass/encypass.github.io/releases/latest)**.
+2. Follow the step-by-step configuration instructions (Firebase Console, API Keys, OAuth 2.0, Firestore & Storage Security Rules, Firebase Hosting) in the **[EncyPass Deployment Guide](https://encypass.web.app/deployment-guide?lang=en)**.
+
+---
+
+## ⚠️ Important Security Notice
+
+- The system **NEVER** stores or transmits your *Master Password* to any server.
+- If you forget your Master Password, you will **permanently lose access** to your encrypted vault. Make sure to memorize it carefully or store a backup in a secure offline location before using the app.
+
+---
+
+## 📚 Documentation & Links
+
+- ℹ️ **Security Architecture Overview:** [https://encypass.web.app/about?lang=en](https://encypass.web.app/about?lang=en)
+- 📋 **Changelog:** [https://encypass.web.app/changelog?lang=en](https://encypass.web.app/changelog?lang=en)
+- ❓ **Frequently Asked Questions (FAQ):** [https://encypass.web.app/faq?lang=en](https://encypass.web.app/faq?lang=en)
+- 🔒 **Privacy Policy & Terms:** [https://encypass.web.app/policy?lang=en](https://encypass.web.app/policy?lang=en)
+- 👨‍💻 **Author:** [Hoàng Đợi](https://encypass.web.app/author)
+
+---
+
+## 📄 License
+
+This project is licensed under the open-source **[MIT License](LICENSE)**. You are free to use, copy, modify, and self-host it under the terms of the MIT License.
+
+---
