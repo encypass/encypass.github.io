@@ -5,14 +5,15 @@
 
 🌐 **Trải nghiệm bản chính thức:** [https://encypass.web.app/](https://encypass.web.app/)  
 📦 **Tải gói phát hành mới nhất:** [GitHub Releases](https://github.com/encypass/encypass.github.io/releases/latest)  
-📖 **Hướng dẫn tự triển khai (Self-Hosted):** [https://encypass.web.app/deployment-guide](https://encypass.web.app/deployment-guide)
+📖 **Hướng dẫn tự triển khai (Máy tính):** [https://encypass.web.app/deployment-guide](https://encypass.web.app/deployment-guide)  
+📱 **Hướng dẫn tự triển khai (Termux / Android):** [https://encypass.web.app/deploy-termux](https://encypass.web.app/deploy-termux)
 
 ---
 
 ## ✨ Tính năng nổi bật
 
 - 🔐 **Bảo mật Zero-Knowledge đa lớp:** Mã hóa đầu cuối bằng chuẩn **AES-GCM 256-bit**, tạo khóa bảo mật từ Mật khẩu chính thông qua thuật toán **PBKDF2** (800.000 vòng lặp) kết hợp cùng **Khóa mã hóa dữ liệu (DEK)**; tự động xóa khóa khỏi bộ nhớ (RAM) sau 3 phút không thao tác.
-- 🌍 **Hỗ trợ đa ngôn ngữ:** Tích hợp sẵn nhiều gói ngôn ngữ (Tiếng Việt, English, 日本語, ไทย, 한국어, Français, Dansk, 中文, ភាសាខ្មែរ, ລາວ, हिन्दी, Русский...), ghi nhớ ngôn ngữ đã chọn ngay cả khi đăng xuất và hỗ trợ chuyển đổi hoàn toàn ngoại tuyến.
+- 🌍 **Hỗ trợ đa ngôn ngữ:** Tích hợp sẵn 12 gói ngôn ngữ (Tiếng Việt, English, 日本語, ไทย, 한국어, Français, Dansk, 中文, ភាសាខ្មែរ, ລາວ, हिन्दी, Русский), ghi nhớ ngôn ngữ đã chọn ngay cả khi đăng xuất và hỗ trợ chuyển đổi hoàn toàn ngoại tuyến.
 - 📶 **Hoạt động ngoại tuyến (Offline-First):** Lưu trữ tạm thời (cache) tài nguyên bằng Service Worker và dữ liệu đã mã hóa qua IndexedDB (kết hợp Persistent Storage API). Bạn có thể xem, thêm hoặc sửa mật khẩu ngay cả khi mất mạng; dữ liệu sẽ tự động đồng bộ khi có kết nối lại.
 - ☁️ **Đồng bộ & Sao lưu đám mây:** Đồng bộ hóa thời gian thực qua Cloud Firestore và quản lý các bản sao lưu mã hóa trên Firebase Cloud Storage (hỗ trợ xem, tải về và khôi phục chéo giữa các thiết bị).
 - 📱 **Trải nghiệm liền mạch đa nền tảng:** Cài đặt trực tiếp lên màn hình chính trên iOS, Android và máy tính để sử dụng mượt mà như một ứng dụng gốc (native app).
@@ -35,7 +36,7 @@
 Bạn hoàn toàn có thể tự lưu trữ và vận hành EncyPass trên tài khoản Firebase cá nhân của mình:
 
 1. Tải gói mã nguồn mới nhất tại **[GitHub Releases](https://github.com/encypass/encypass.github.io/releases/latest)**.
-2. Làm theo hướng dẫn cấu hình chi tiết từng bước (Firebase Console, API Keys, OAuth 2.0, Firestore & Storage Security Rules, Firebase Hosting) tại **[Hướng dẫn triển khai EncyPass](https://encypass.web.app/deployment-guide)**.
+2. Làm theo hướng dẫn cấu hình chi tiết từng bước (Firebase Console, API Keys, OAuth 2.0, Firestore & Storage Security Rules, Firebase Hosting) trên máy tính tại **[Hướng dẫn triển khai EncyPass](https://encypass.web.app/deployment-guide)** hoặc trực tiếp trên điện thoại Android tại **[Hướng dẫn triển khai bằng Termux](https://encypass.web.app/deploy-termux)**.
 
 ---
 
@@ -51,7 +52,8 @@ Bạn hoàn toàn có thể tự lưu trữ và vận hành EncyPass trên tài 
 - ℹ️ **Giới thiệu kiến trúc bảo mật:** [https://encypass.web.app/about](https://encypass.web.app/about)
 - 📋 **Lịch sử cập nhật (Changelog):** [https://encypass.web.app/changelog](https://encypass.web.app/changelog)
 - ❓ **Câu hỏi thường gặp (FAQ):** [https://encypass.web.app/faq](https://encypass.web.app/faq)
-- 🔒 **Chính sách bảo mật & Điều khoản:** [https://encypass.web.app/policy](https://encypass.web.app/policy)
+- 🔒 **Chính sách bảo mật:** [https://encypass.web.app/policy](https://encypass.web.app/policy)
+- 📜 **Điều khoản dịch vụ:** [https://encypass.web.app/terms](https://encypass.web.app/terms)
 - 👨‍💻 **Tác giả:** [Hoàng Đợi](https://encypass.web.app/author)
 
 ---
@@ -63,21 +65,21 @@ Dự án được phát hành theo giấy phép mã nguồn mở **[MIT License]
 ---
 
 # 🇺🇸 English Overview
-
 ## EncyPass – Password Manager
 
 **EncyPass** is an open-source (**MIT License**) modern web application (**PWA**) that helps you store and manage your passwords securely with maximum privacy. Built on a **Zero-Knowledge** architecture, all your sensitive data is encrypted directly in your browser using the **Web Crypto API** before syncing to the cloud — ensuring that no one (not even the developer or server administrators) can read your information.
 
-🌐 **Live App:** [https://encypass.web.app/](https://encypass.web.app/)  
+🌐 **Live App:** [https://encypass.web.app/?lang=en](https://encypass.web.app/?lang=en)  
 📦 **Latest Release:** [GitHub Releases](https://github.com/encypass/encypass.github.io/releases/latest)  
-📖 **Self-Hosting Guide:** [https://encypass.web.app/deployment-guide?lang=en](https://encypass.web.app/deployment-guide?lang=en)
+📖 **Self-Hosting Guide (Desktop PC):** [https://encypass.web.app/deployment-guide?lang=en](https://encypass.web.app/deployment-guide?lang=en)  
+📱 **Self-Hosting Guide (Termux / Android):** [https://encypass.web.app/deploy-termux?lang=en](https://encypass.web.app/deploy-termux?lang=en)
 
 ---
 
 ## ✨ Key Features
 
 - 🔐 **Multi-Layer Zero-Knowledge Security:** End-to-end encryption using **AES-GCM 256-bit**, deriving encryption keys from your Master Password via **PBKDF2** (800,000 iterations) combined with a **Data Encryption Key (DEK)**; automatically wipes keys from memory (RAM) after 3 minutes of inactivity.
-- 🌍 **Multi-Language Support:** Built-in language packs (Tiếng Việt, English, 日本語, ไทย, 한국어, Français, Dansk, 中文, ភាសាខ្មែរ, ລາວ, हिन्दी, Русский...), preserving your selected language even after logging out with 100% offline switching.
+- 🌍 **Multi-Language Support:** Built-in 12 language packs (Tiếng Việt, English, 日本語, ไทย, 한국어, Français, Dansk, 中文, ភាសាខ្មែរ, ລາວ, हिन्दी, Русский), preserving your selected language even after logging out with 100% offline switching.
 - 📶 **Offline-First Architecture:** Caches static assets via Service Worker and encrypted vault data via IndexedDB (paired with the Persistent Storage API). View, add, or edit passwords even without an internet connection, with automatic sync once you are back online.
 - ☁️ **Cloud Sync & Backup:** Real-time synchronization via Cloud Firestore and encrypted backup management on Firebase Cloud Storage (view, download, and restore across devices).
 - 📱 **Seamless Cross-Platform Experience:** Install directly onto the home screen on iOS, Android, and desktop for a smooth, native-like app experience.
@@ -100,7 +102,7 @@ Dự án được phát hành theo giấy phép mã nguồn mở **[MIT License]
 You can completely self-host and run EncyPass on your own personal Firebase account:
 
 1. Download the latest source package from **[GitHub Releases](https://github.com/encypass/encypass.github.io/releases/latest)**.
-2. Follow the step-by-step configuration instructions (Firebase Console, API Keys, OAuth 2.0, Firestore & Storage Security Rules, Firebase Hosting) in the **[EncyPass Deployment Guide](https://encypass.web.app/deployment-guide?lang=en)**.
+2. Follow the step-by-step configuration instructions (Firebase Console, API Keys, OAuth 2.0, Firestore & Storage Security Rules, Firebase Hosting) on a computer in the **[EncyPass Deployment Guide](https://encypass.web.app/deployment-guide?lang=en)** or directly on an Android phone in the **[Deploy via Termux Guide](https://encypass.web.app/deploy-termux?lang=en)**.
 
 ---
 
@@ -116,13 +118,12 @@ You can completely self-host and run EncyPass on your own personal Firebase acco
 - ℹ️ **Security Architecture Overview:** [https://encypass.web.app/about?lang=en](https://encypass.web.app/about?lang=en)
 - 📋 **Changelog:** [https://encypass.web.app/changelog?lang=en](https://encypass.web.app/changelog?lang=en)
 - ❓ **Frequently Asked Questions (FAQ):** [https://encypass.web.app/faq?lang=en](https://encypass.web.app/faq?lang=en)
-- 🔒 **Privacy Policy & Terms:** [https://encypass.web.app/policy?lang=en](https://encypass.web.app/policy?lang=en)
-- 👨‍💻 **Author:** [Hoàng Đợi](https://encypass.web.app/author)
+- 🔒 **Privacy Policy:** [https://encypass.web.app/policy?lang=en](https://encypass.web.app/policy?lang=en)
+- 📜 **Terms of Service:** [https://encypass.web.app/terms?lang=en](https://encypass.web.app/terms?lang=en)
+- 👨‍💻 **Author:** [Hoàng Đợi](https://encypass.web.app/author?lang=en)
 
 ---
 
 ## 📄 License
 
 This project is licensed under the open-source **[MIT License](LICENSE)**. You are free to use, copy, modify, and self-host it under the terms of the MIT License.
-
----
